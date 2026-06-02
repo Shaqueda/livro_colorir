@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Dia no Limoeiro - Livro de Colorir</title>
+    <!-- Google Fonts: Fredoka para títulos divertidos e arredondados estilo gibi, e Plus Jakarta Sans para leitura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Elementos Decorativos de Gibi no Fundo (Ocultos na impressão) -->
+    <div class="comic-bg-decorations">
+        <span class="onomatopoeia ono-zas">ZÁS!</span>
+        <span class="onomatopoeia ono-plift">PLIFT!</span>
+        <span class="onomatopoeia ono-oba">OBA!</span>
+        <span class="onomatopoeia ono-cabrum">CABRUM!</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Título principal (oculto na impressão) -->
+        <header class="app-header">
+            <h1 id="main-title">Um Dia no Limoeiro</h1>
+            <p id="main-subtitle">Livro de Colorir Especial</p>
+        </header>
+
+        <!-- Container do Livro / Apresentador de Slides -->
+        <main class="book-container">
+            <div class="book-inner">
+                <!-- CAPA DO LIVRO (Slide 0) -->
+                <section class="page-slide active" id="page-cover" data-page="0">
+                    <div class="card cover-card">
+                        <!-- Cabeçalho Clássico de Gibi Antigo (Editora Globo/Abril) -->
+                        <div class="gibi-header-bar">
+                            <span class="gibi-header-item">Nº 1</span>
+                            <span class="gibi-header-item">EDIÇÃO ESPECIAL</span>
+                            <span class="gibi-header-item">PREÇO: UM SORRISO</span>
+                        </div>
+                        
+                        <div class="cover-graphics">
+                            <div class="brand-badge">MSP</div>
+                            <div class="cover-illustration">
+                                <div class="illustration-logo">🎨</div>
+                            </div>
+                        </div>
+                        
+                        <div class="cover-content">
+                            <h2 id="cover-title">Livro de Colorir</h2>
+                            <p class="subtitle">Uma aventura especial no Bairro do Limoeiro!</p>
+                            
+                            <!-- Input para personalizar o nome do presente -->
+                            <div class="input-name-container">
+                                <label for="friend-name">Nome da dona do gibi:</label>
+                                <input type="text" id="friend-name" placeholder="Digite o nome dela..." value="Letycia">
+                            </div>
+                            
+                            <button class="btn btn-primary" onclick="navigatePage(1)">Abrir Gibi 📖</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PÁGINA 1 (Slide 1) -->
+                <section class="page-slide" id="page-1" data-page="1">
+                    <div class="card drawing-card">
+                        <div class="card-header">
+                            <span class="page-number">Página 1</span>
+                            <h3>Oba! No Bairro do Limoeiro</h3>
+                        </div>
+                        <!-- A área print-area será o foco na impressão -->
+                        <div class="drawing-wrapper print-area">
+                            <img src="assets/cena1.png" alt="Cena 1 - Selfie no Limoeiro" id="img-cena1">
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-print" onclick="printCurrentPage()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                                Imprimir Desenho
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PÁGINA 2 (Slide 2) -->
+                <section class="page-slide" id="page-2" data-page="2">
+                    <div class="card drawing-card">
+                        <div class="card-header">
+                            <span class="page-number">Página 2</span>
+                            <h3>Flores e Doces</h3>
+                        </div>
+                        <div class="drawing-wrapper print-area">
+                            <img src="assets/cena2.png" alt="Cena 2 - Flores e Doces no Limoeiro" id="img-cena2">
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-print" onclick="printCurrentPage()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                                Imprimir Desenho
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PÁGINA 3 (Slide 3 - Card Especial) -->
+                <section class="page-slide" id="page-3" data-page="3">
+                    <div class="card drawing-card special-card-page">
+                        <div class="card-header">
+                            <span class="page-number">Página 3</span>
+                            <h3>Card de Habilidades</h3>
+                        </div>
+                        
+                        <div class="card-body-grid print-area">
+                            <!-- Ficha de Habilidades (Esquerda) -->
+                            <div class="character-stats-panel">
+                                <div class="stats-badge">Colecionável</div>
+                                <h4 class="stats-name" id="stats-friend-name">Letycia</h4>
+                                <p class="stats-subtitle">A nova moradora do Bairro do Limoeiro!</p>
+                                
+                                <div class="stats-list">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Simpatia:</span>
+                                        <div class="stat-bar-container"><div class="stat-bar" style="width: 100%; background-color: var(--monica-red);"></div></div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Alegria:</span>
+                                        <div class="stat-bar-container"><div class="stat-bar" style="width: 100%; background-color: var(--magali-yellow);"></div></div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Planos Infalíveis:</span>
+                                        <div class="stat-bar-container"><div class="stat-bar" style="width: 90%; background-color: var(--cebolinha-green);"></div></div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Estilo:</span>
+                                        <div class="stat-bar-container"><div class="stat-bar" style="width: 100%; background-color: var(--sansao-blue);"></div></div>
+                                    </div>
+                                </div>
+                                <div class="stats-description">
+                                    <strong>Super Poder:</strong> Dá gargalhadas contagiantes que assustam até o Cebolinha e faz amizades instantâneas com toda a turminha do bairro!
+                                </div>
+                            </div>
+                            
+                            <!-- Imagem do Desenho (Direita) -->
+                            <div class="drawing-wrapper card-drawing">
+                                <img src="assets/cena3.png" alt="Cena 3 - Card da Amiga no Limoeiro" id="img-cena3">
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="btn btn-print" onclick="printCurrentPage()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                                Imprimir Card
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Controles de Navegação Estilo Gibi (ocultos na impressão) -->
+            <div class="book-navigation">
+                <button class="nav-btn prev-btn" id="prev-btn" onclick="navigatePage(-1)" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Voltar
+                </button>
+                
+                <div class="page-indicator">
+                    <span class="indicator-dot active" data-dot="0" onclick="goToPage(0)"></span>
+                    <span class="indicator-dot" data-dot="1" onclick="goToPage(1)"></span>
+                    <span class="indicator-dot" data-dot="2" onclick="goToPage(2)"></span>
+                    <span class="indicator-dot" data-dot="3" onclick="goToPage(3)"></span>
+                </div>
+
+                <button class="nav-btn next-btn" id="next-btn" onclick="navigatePage(1)">
+                    Avançar
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </main>
+
+        <!-- Rodapé do site (oculto na impressão) -->
+        <footer class="app-footer">
+            <p>Feito para ser um presente inesquecível e divertido! 🖍️</p>
+        </footer>
+    </div>
+
+    <!-- Script de controle -->
+    <script src="app.js"></script>
+</body>
+</html>
